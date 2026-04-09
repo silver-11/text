@@ -29,7 +29,10 @@ body.admin-bg {
 }
 
 /* Glassmorphism Styles */
-.glass-header, .glass-panel, .text-card, .admin-text-item {
+.glass-header,
+.glass-panel,
+.text-card,
+.admin-text-item {
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -65,8 +68,8 @@ body.admin-bg {
 
 /* Grids & Cards */
 .texts-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 1.5rem;
 }
 
@@ -81,10 +84,13 @@ body.admin-bg {
 .text-card::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     border-radius: 16px;
     padding: 2px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -98,9 +104,12 @@ body.admin-bg {
 }
 
 .text-card p {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     line-height: 1.6;
     color: #f8fafc;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    overflow-x: auto;
 }
 
 /* Forms & Panels */
@@ -127,8 +136,8 @@ textarea {
     border-radius: 8px;
     padding: 1rem;
     color: #fff;
-    font-family: inherit;
-    font-size: 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.95rem;
     resize: vertical;
     transition: border-color 0.3s, box-shadow 0.3s;
 }
@@ -197,6 +206,8 @@ textarea:focus {
 .admin-text-item p {
     flex: 1;
     line-height: 1.5;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 /* Utility */
@@ -226,8 +237,15 @@ textarea:focus {
 
 /* Animations */
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .animate-fade-in {
