@@ -6,6 +6,24 @@ const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(express.json());
+
+// Basic Auth Middleware
+function requireAuth(req, res, next) {
+    const b64auth = (req.headers.authorization || '').split(' ')[1] || '';
+    const [login, password] = Buffer.from(b64auth, 'base64').toString().split(':');
+
+    // Login credentials! You can change 'admin' and 'secret123' later
+    if (login === 'admin' && password === 'admin') {
+        return next();
+    }
+
+    res.set('WWW-Authenticate', 'Basic realm="401"');
+    res.status(401).send('Authentication required.');
+}
+
+// Protect the admin HTML page specifically
+app.use('/admin.html', requireAuth);
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // In-memory text storage
@@ -20,7 +38,7 @@ app.get('/api/texts', (req, res) => {
 });
 
 // Add a new text
-app.post('/api/texts', (req, res) => {
+app.post('/api/texts', requireAuth, (req, res) => {
     const { content } = req.body;
     if (!content) {
         return res.status(400).json({ error: 'Content is required' });
@@ -34,7 +52,7 @@ app.post('/api/texts', (req, res) => {
 });
 
 // Delete a text
-app.delete('/api/texts/:id', (req, res) => {
+app.delete('/api/texts/:id', requireAuth, (req, res) => {
     const { id } = req.params;
     texts = texts.filter(t => t.id !== id);
     res.status(200).json({ message: 'Text removed successfully' });
