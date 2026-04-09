@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-bg">
+    <div class="app-container">
+        <header class="glass-header admin-header">
+            <h1>Admin Dashboard</h1>
+            <p>Manage the text items displayed on the public page.</p>
+        </header>
+
+        <section class="glass-panel add-text-section">
+            <h2>Add New Text</h2>
+            <form id="add-text-form" class="flex-col">
+                <textarea id="text-input" placeholder="Type your text here..." rows="4" required></textarea>
+                <button type="submit" class="btn primary-btn">Add Text</button>
+            </form>
+        </section>
+
+        <main id="admin-texts-container" class="texts-list">
+            <!-- Texts will be injected here via JS -->
+            <div class="loader">Loading...</div>
+        </main>
+
+        <footer class="footer">
+            <a href="/index.html" class="link-btn">← Back to Public Page</a>
+        </footer>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
